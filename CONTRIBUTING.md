@@ -20,7 +20,9 @@ make the library safer, easier to verify, and more useful to other designers.
 5. Update `library-manifest.json` after any library binary changes:
 
    ```bash
+   python3 -m pip install -r scripts/requirements.txt
    python3 scripts/update_manifest.py
+   python3 scripts/build_catalog.py
    ```
 
 6. Add an entry under `Unreleased` in `CHANGELOG.md`.
@@ -28,6 +30,7 @@ make the library safer, easier to verify, and more useful to other designers.
 
    ```bash
    python3 scripts/validate_repository.py
+   python3 scripts/build_catalog.py --check
    git diff --check
    ```
 

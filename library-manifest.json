@@ -1,18 +1,18 @@
 {
   "files": [
     {
-      "bytes": 396800,
-      "entries": 81,
+      "bytes": 1493504,
+      "entries": 345,
       "format": "Altium schematic library",
       "path": "AltiumLibraryDDT.SchLib",
-      "sha256": "ee693dc51877d1d34cd3d403a80b63eaa73b8db1d229390676fca182697db474"
+      "sha256": "ae2718c0ba86cf14063f67f3a762d26801c04b9fcb9f9f5919b1f71653fbbd24"
     },
     {
-      "bytes": 36292608,
-      "entries": 106,
+      "bytes": 51244032,
+      "entries": 273,
       "format": "Altium PCB library",
       "path": "AltiumLibraryDDT.PcbLib",
-      "sha256": "81a481ec46adbbc7a35f7ec34eaa426b20561ab68a753cd72c053f3214130923"
+      "sha256": "2bded511b759b87dd63a191b58654e7e175c83b72a0dc3b6cce064b7e7e6386b"
     }
   ],
   "schema_version": 1
