@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Personal Altium Library</title>
+  <desc id="desc">345 schematic symbols, 273 PCB footprints and 214 unique embedded 3D models. Reusable hardware, searchable by design.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081923"/><stop offset="1" stop-color="#102e38"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#92c4c4" opacity=".13"/></pattern>
+  </defs>
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#grid)"/>
+  <g fill="none" stroke="#49c9ad" stroke-width="2" opacity=".32">
+    <path d="M840 0v45l35 35h155l45 45h125M905 0v32l30 30h130l45 45h90M0 282h50l32 32h206l46 46M0 306h40l32 32h190l22 22"/>
+    <circle cx="875" cy="80" r="5"/><circle cx="1030" cy="80" r="5"/><circle cx="935" cy="62" r="5"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="56" y="63" font-size="13" font-weight="700" letter-spacing="3" fill="#63ddbe">DDT / HARDWARE LIBRARY</text>
+    <text x="54" y="123" font-size="46" font-weight="700" fill="#f0f8f7">Personal Altium Library</text>
+    <text x="56" y="161" font-size="20" fill="#b0c9cf">Reusable hardware. Searchable by design.</text>
+    <g fill="#102e38" stroke="#30545d"><rect x="56" y="209" width="330" height="102" rx="10"/><rect x="410" y="209" width="330" height="102" rx="10"/><rect x="764" y="209" width="380" height="102" rx="10"/></g>
+    <g font-size="38" font-weight="700" fill="#f1cb78"><text x="80" y="256">345</text><text x="434" y="256">273</text><text x="788" y="256">214</text></g>
+    <g font-size="15" fill="#c2d7dc"><text x="80" y="286">SCHEMATIC SYMBOLS</text><text x="434" y="286">PCB FOOTPRINTS</text><text x="788" y="286">UNIQUE EMBEDDED 3D MODELS</text></g>
+  </g>
+</svg>

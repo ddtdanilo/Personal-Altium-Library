@@ -1,86 +1,145 @@
 # Personal Altium Library
 
+![Personal Altium Library — 345 symbols, 273 footprints, 214 embedded 3D models](assets/library-banner.svg)
+
 [![Repository checks](https://github.com/ddtdanilo/Personal-Altium-Library/actions/workflows/quality.yml/badge.svg)](https://github.com/ddtdanilo/Personal-Altium-Library/actions/workflows/quality.yml)
-[![License: CERN-OHL-P-2.0](https://img.shields.io/badge/license-CERN--OHL--P--2.0-00629B.svg)](LICENSE)
-[![Altium Designer](https://img.shields.io/badge/Altium%20Designer-library-A5915F.svg)](https://www.altium.com/altium-designer)
-[![Components](https://img.shields.io/badge/schematic%20symbols-81-2F80ED.svg)](docs/INVENTORY.md)
-[![Footprints](https://img.shields.io/badge/PCB%20footprints-106-27AE60.svg)](docs/INVENTORY.md)
+[![Altium Designer](https://img.shields.io/badge/Altium_Designer-native_libraries-A5915F?logo=altiumdesigner&logoColor=white)](docs/USAGE.md)
+[![License: CERN-OHL-P-2.0](https://img.shields.io/badge/license-CERN--OHL--P--2.0-397D91)](LICENSE)
+[![Catalog](https://img.shields.io/badge/catalog-searchable_JSON-39B99A)](catalog/components.json)
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-ddtdanilo-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ddtdanilo)
 
-A curated collection of reusable schematic symbols and PCB footprints for
-Altium Designer, assembled from real hardware projects over several years.
+**Less library hunting. More board building.**
 
-The library covers common passives, connectors, development boards, power
-modules, wireless modules, sensors, relays, and integrated circuits. It is
-intended to provide a practical starting point—not a substitute for checking
-the latest manufacturer documentation.
+Reusable schematic symbols, PCB footprints and embedded 3D models for Altium
+Designer, with a component catalog you can search without opening Altium.
+Maintained by **Danilo Díaz**, built from years of hands-on electronics work.
 
-## Library at a glance
+**[Browse every component](docs/INVENTORY.md) · [Download symbols](https://raw.githubusercontent.com/ddtdanilo/Personal-Altium-Library/main/AltiumLibraryDDT.SchLib) · [Download footprints](https://raw.githubusercontent.com/ddtdanilo/Personal-Altium-Library/main/AltiumLibraryDDT.PcbLib) · [Validation report](docs/IMPORT_REPORT.md)**
 
-| File | Purpose | Entries |
+## What's on the bench
+
+| Library | Contents | Count |
 | --- | --- | ---: |
-| [`AltiumLibraryDDT.SchLib`](AltiumLibraryDDT.SchLib) | Schematic symbols | 81 |
-| [`AltiumLibraryDDT.PcbLib`](AltiumLibraryDDT.PcbLib) | PCB footprints | 106 |
+| [AltiumLibraryDDT.SchLib](AltiumLibraryDDT.SchLib) | Schematic symbols and component parameters | **345** |
+| [AltiumLibraryDDT.PcbLib](AltiumLibraryDDT.PcbLib) | PCB footprints | **273** |
+| Embedded in the PcbLib | Unique 3D model payloads | **214** |
 
-See the [complete inventory](docs/INVENTORY.md) for every available symbol and
-footprint.
+Passives, connectors, development boards, power modules, wireless modules,
+sensors, relays and integrated circuits. The December 2026 collection adds
+264 symbols and 167 footprints while retaining every original entry.
 
-## Quick start
+| Looking for | Try searching |
+| --- | --- |
+| Compute and connectivity | `CON_CM5`, `ESP8266`, `RJ45` |
+| Touch and user interfaces | `CY8CMBR3110`, `TOUCH`, `LED` |
+| Power and supervision | `TPS3890`, `IRLML6344`, `LM2596` |
+| Analog and sensing | `OPA4187`, `DAC8571`, `HX711` |
 
-1. Download or clone this repository.
-2. Open your Altium Designer project.
-3. Choose **Panels → Components**, then open the panel menu.
-4. Select **File-based Libraries Preferences**.
-5. Install `AltiumLibraryDDT.SchLib` and `AltiumLibraryDDT.PcbLib`.
-6. Search for a component and place it in your design.
-
-Detailed installation, update, and verification guidance is available in the
-[usage guide](docs/USAGE.md).
+## Get building
 
 ```bash
 git clone https://github.com/ddtdanilo/Personal-Altium-Library.git
 ```
 
-## Important engineering notice
+1. Open your project in Altium Designer.
+2. Open **Panels → Components → File-based Libraries Preferences**.
+3. Install **both** `AltiumLibraryDDT.SchLib` and `AltiumLibraryDDT.PcbLib`.
+4. Search for your part, place it and verify its pin-to-pad mapping in your design.
 
-Every symbol, pin assignment, pad stack, courtyard, 3D body, and mechanical
-dimension must be verified against the current manufacturer datasheet before
-fabrication. Naming conventions and design rules may differ from your
-organization's standards. The repository is supplied without a guarantee of
-fitness for a particular design.
+See [installation and updates](docs/USAGE.md) for details. Keep the two libraries
+together when updating; symbols reference the merged PcbLib.
 
-At minimum, verify:
+## Find a part in seconds
 
-- symbol pin numbers, names, types, and hidden power pins;
-- footprint pad numbers, pitch, hole sizes, and polarity/orientation marks;
-- solder-mask, paste, courtyard, assembly, and component-clearance geometry;
-- the manufacturer's recommended land pattern and your fabricator's rules;
-- the symbol-to-footprint mapping in your project.
+Browse the [complete inventory](docs/INVENTORY.md) on GitHub and search by
+symbol name, manufacturer, ordering code or package. Or use the local CLI:
 
-## Contributing
+```bash
+cd Personal-Altium-Library
+python scripts/search_catalog.py TPS3890
+python scripts/search_catalog.py "Texas Instruments" --json
+python scripts/search_catalog.py --footprints SOIC
+```
 
-Corrections and well-documented additions are welcome. Read
-[`CONTRIBUTING.md`](CONTRIBUTING.md) before opening an issue or pull request.
-New components should include the manufacturer part number, datasheet source,
-symbol and footprint checks, and a clear description of what changed.
+Search uses only Python's standard library. Multiple terms are combined with AND.
+JSON results include parameters, footprint references, collection membership and
+explicit missing-data findings.
 
-Repository automation verifies file integrity, inventory metadata, documentation
-links, and contribution hygiene. Altium-specific visual and electrical review
-still requires Altium Designer.
+### For scripts and AI tools
+
+Start with **[llms.txt](llms.txt)**, then read the [catalog contract](catalog/README.md).
+
+- [components.json](catalog/components.json): names, MPNs, manufacturers, packages,
+  datasheets, separate JLC/LCSC codes, model links and review findings.
+- [provenance.json](catalog/provenance.json): public baseline and collection membership.
+- [library-manifest.json](library-manifest.json): library sizes, counts and SHA-256 hashes.
+
+Every imported symbol has a collection batch. The catalog is generated from the
+saved binary libraries and checked in CI. The SchLib and PcbLib remain authoritative.
+
+## Know what is verified
+
+Import checks confirm preserved entries, byte-identical pin payloads for all
+345 symbols, all 214 embedded 3D payloads retained, and zero obsolete external
+footprint-library restrictions. Read the [evidence and native checks](docs/IMPORT_REPORT.md).
+
+**Import integrity is not fabrication approval.** Before ordering boards, verify
+pinouts, pad geometry, drills, mask/paste, polarity, courtyards and model alignment
+against the manufacturer's current datasheet and your fabrication requirements.
+
+Known inherited findings are visible rather than hidden:
+
+- Seven symbols reference footprint names absent from the library.
+- Two symbols have no footprint model; one connector has repeated pin numbers.
+- Some legacy metadata is incomplete. All entries require application-specific review.
+
+See the [affected components](docs/IMPORT_REPORT.md#known-inherited-issues) and
+[engineering checklist](docs/VALIDATION.md). No lookalike footprint is silently substituted.
+
+## Keep the library sharp
+
+Found a bad pin, missing footprint or useful new part? Open an issue with the
+exact component name, manufacturer datasheet and the correction you propose.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [library conventions](docs/LIBRARY_CONVENTIONS.md).
+
+For maintainers, after an intentional edit **in Altium**:
+
+```bash
+python -m pip install -r scripts/requirements.txt
+python scripts/update_manifest.py
+python scripts/build_catalog.py
+python scripts/build_catalog.py --check
+python -m unittest discover -s scripts -p 'test_*.py'
+python scripts/validate_repository.py
+git diff --check
+```
+
+Stage newly added required files before validation. A binary change also requires
+renewed native review and matching integrity evidence; regenerating hashes alone
+does not approve it. See [the validation policy](docs/VALIDATION.md).
+
+## Did this save you some bench time?
+
+If the library helped you ship a board or saved an evening of drawing footprints,
+you can say thanks with a coffee. Donations are optional; good bug reports and
+well-documented contributions are just as welcome.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-support_the_library-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ddtdanilo)
 
 ## Documentation
 
-- [Usage and installation](docs/USAGE.md)
-- [Component inventory](docs/INVENTORY.md)
-- [Validation policy](docs/VALIDATION.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [Support](SUPPORT.md)
-- [Changelog](CHANGELOG.md)
+[Usage](docs/USAGE.md) · [Inventory](docs/INVENTORY.md) ·
+[Import report](docs/IMPORT_REPORT.md) · [Validation](docs/VALIDATION.md) ·
+[Changelog](CHANGELOG.md) · [Support](SUPPORT.md) · [Security](SECURITY.md)
 
 ## License
 
 The library design files and documentation are licensed under the
 [CERN Open Hardware Licence Version 2 – Permissive](LICENSE). By contributing,
 you agree that your contribution is made available under the same license.
+
+Third-party symbols and embedded models retain their original notices and terms;
+this repository does not relicense those assets. See [NOTICE](NOTICE) and the
+[attribution record](docs/IMPORT_REPORT.md#attribution).
 
 Copyright © 2019–2026 Danilo Díaz and contributors.

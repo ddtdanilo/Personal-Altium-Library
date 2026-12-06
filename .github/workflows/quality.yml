@@ -24,9 +24,25 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
+      - name: Install read-only library parser
+        run: python3 -m pip install -r scripts/requirements.txt
+
+      - name: Check catalog against binary libraries
+        run: python3 scripts/build_catalog.py --check
+
+      - name: Check extractor and import regressions
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Validate repository
         run: python3 scripts/validate_repository.py
 
       - name: Check whitespace
-        run: git diff --check HEAD
+        run: git diff --check HEAD^ HEAD

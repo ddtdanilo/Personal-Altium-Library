@@ -1,0 +1,28 @@
+# Personal Altium Library
+
+> Reusable Altium Designer schematic symbols and PCB footprints maintained by Danilo Díaz.
+> The saved SchLib and PcbLib files are authoritative. Text catalogs are reproducible, searchable views.
+
+## Start here
+
+- [Component catalog](catalog/components.json): manufacturer, ordering code, package, footprint links, pin and unit counts, provenance and unresolved issues.
+- [Human inventory](docs/INVENTORY.md): all symbols and footprints, searchable by name or MPN.
+- [Provenance](catalog/provenance.json): public baseline, collection batch and imported entry names.
+- [Catalog contract](catalog/README.md): schema semantics and regeneration commands.
+- [Import report](docs/IMPORT_REPORT.md): performed checks and remaining review items.
+- [Usage](docs/USAGE.md): installation in Altium Designer.
+- [Agent instructions](AGENTS.md): editing and verification rules.
+
+## Query examples
+
+Run `python scripts/search_catalog.py TPS3890 --json` for structured matches.
+Run `python scripts/search_catalog.py CY8CMBR3110` for the touch controller.
+Run `python scripts/search_catalog.py --footprints SOIC` for footprint matches.
+
+## Interpretation
+
+Search both symbol names and manufacturer part numbers. Keep original identifiers intact.
+Null means missing information, not zero or a negative answer. JLC and LCSC codes are separate.
+A resolved footprint name does not certify pin-to-pad mapping or mechanical correctness.
+Do not describe imported or legacy components as fabrication-verified: read review_status and issues.
+No component availability, price, compliance or lifecycle assertion is implied by the catalog.

@@ -7,6 +7,31 @@ and the project uses [Semantic Versioning](https://semver.org/) for releases.
 
 ## [Unreleased]
 
+### Added
+
+- Added 264 symbols and 167 footprints in the December 2026 collection;
+  retained every original entry.
+- Searchable component catalog with sourcing data, model references, provenance
+  and explicit missing-data findings; Markdown inventory and local JSON search.
+- `llms.txt` discovery index and reproducible catalog freshness checks in CI.
+- Library conventions and a measured import validation report.
+- PCB-inspired README banner, quick download/search links, and optional
+  Buy Me a Coffee support through the README and GitHub Sponsor button.
+
+### Changed
+
+- Both native Altium libraries now contain 345 symbols and 273 footprints.
+- Preserved 214 unique embedded 3D payloads from the original and imported libraries.
+- Library manifest counts are read from the saved binaries instead of hard-coded.
+- Added 634 canonical metadata and provenance parameters through Altium.
+- Redirected 25 obsolete footprint library restrictions to the merged PcbLib
+  without changing pin maps; corrected the IRLML6344 default designator to Q?.
+- Added verified TI datasheets and DAC8571/OPA4187 descriptions.
+
+### Removed
+
+- Dependabot update configuration, as requested. Repository validation remains enabled.
+
 ## [1.0.0] - 2026-07-25
 
 ### Added

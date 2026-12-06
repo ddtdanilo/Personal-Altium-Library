@@ -7,6 +7,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from build_catalog import read_footprints, read_symbols
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "library-manifest.json"
@@ -28,6 +30,8 @@ def main() -> None:
             raise SystemExit(f"Missing library: {record['path']}")
         record["bytes"] = library.stat().st_size
         record["sha256"] = sha256(library)
+        record["entries"] = (len(read_symbols(library)) if library.suffix.lower() == '.schlib'
+                             else len(read_footprints(library)[0]))
 
     MANIFEST_PATH.write_text(
         json.dumps(manifest, indent=2, sort_keys=False) + "\n",

@@ -1,0 +1,16 @@
+{
+  "symbol_count": 345,
+  "all_names_preserved": true,
+  "all_pin_record_counts_preserved": true,
+  "symbols_with_identical_pin_payloads": 345,
+  "pin_differences": [],
+  "legacy_unique_embedded_models": 74,
+  "merged_unique_embedded_models": 214,
+  "missing_model_payloads": [],
+  "collection_unique_embedded_models": 140,
+  "validated_files": {
+    "AltiumLibraryDDT.SchLib": "ae2718c0ba86cf14063f67f3a762d26801c04b9fcb9f9f5919b1f71653fbbd24",
+    "AltiumLibraryDDT.PcbLib": "2bded511b759b87dd63a191b58654e7e175c83b72a0dc3b6cce064b7e7e6386b"
+  },
+  "bjt_native_comparison": "Native ExportToParameters PINCONGLOMERATE, pin numbers, names, geometry, electrical types, visibility and locks match; OWNERINDEX differs by document container."
+}

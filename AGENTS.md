@@ -12,6 +12,10 @@ and make component provenance and verification easy to audit.
 - `AltiumLibraryDDT.PcbLib`: authoritative PCB-footprint library.
 - `library-manifest.json`: checksums, sizes, and declared entry counts.
 - `docs/INVENTORY.md`: human-readable component inventory.
+- `catalog/components.json`: generated searchable component records and model links.
+- `catalog/provenance.json`: exact upstream sources and imported names.
+- `llms.txt`: concise discovery index for automated readers.
+- `scripts/build_catalog.py`: read-only binary extraction and catalog freshness checks.
 - `scripts/validate_repository.py`: dependency-free repository checks.
 - `.github/`: contribution templates and CI configuration.
 
@@ -36,6 +40,7 @@ Run before every commit:
 
 ```bash
 python3 scripts/validate_repository.py
+python3 scripts/build_catalog.py --check
 git diff --check
 ```
 

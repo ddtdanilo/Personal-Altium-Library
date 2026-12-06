@@ -34,6 +34,12 @@ REQUIRED_FILES = {
     "docs/USAGE.md",
     "docs/VALIDATION.md",
     "library-manifest.json",
+    "catalog/components.json",
+    "catalog/provenance.json",
+    "catalog/README.md",
+    "docs/IMPORT_REPORT.md",
+    "llms.txt",
+    "docs/validation/import-integrity.json",
 }
 FORBIDDEN_PATTERNS = (
     re.compile(r"(^|/)History/"),
@@ -43,8 +49,8 @@ FORBIDDEN_PATTERNS = (
     re.compile(r"\.~"),
 )
 INVENTORY_SECTIONS = {
-    "schematic-inventory": 81,
-    "footprint-inventory": 106,
+    "schematic-inventory": "components",
+    "footprint-inventory": "footprints",
 }
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*]\(([^)]+)\)")
 
@@ -108,7 +114,10 @@ def validate_manifest(errors: list[str]) -> None:
 
 def validate_inventory(errors: list[str]) -> None:
     inventory = (ROOT / "docs/INVENTORY.md").read_text(encoding="utf-8")
-    for marker, expected in INVENTORY_SECTIONS.items():
+    catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+    manifest = json.loads((ROOT / "library-manifest.json").read_text(encoding="utf-8"))
+    for marker, section in INVENTORY_SECTIONS.items():
+        expected = len(catalog[section])
         pattern = re.compile(
             rf"<!-- {marker}:start -->\n(.*?)<!-- {marker}:end -->",
             re.DOTALL,
@@ -117,11 +126,26 @@ def validate_inventory(errors: list[str]) -> None:
         if not match:
             errors.append(f"Missing {marker} markers in docs/INVENTORY.md")
             continue
-        entries = re.findall(r"^- `.+`$", match.group(1), re.MULTILINE)
+        entries = re.findall(r"^\| .+ \|$", match.group(1), re.MULTILINE)[2:]
         if len(entries) != expected:
             errors.append(
                 f"{marker} has {len(entries)} entries; expected {expected}"
             )
+    for record in manifest['files']:
+        section = 'components' if record['path'].lower().endswith('.schlib') else 'footprints'
+        if record['entries'] != len(catalog[section]):
+            errors.append(f"Manifest count disagrees with catalog: {record['path']}")
+    for source in catalog['source_files']:
+        if source['sha256'] != sha256(ROOT / source['path']):
+            errors.append(f"Catalog is stale for {source['path']}")
+    evidence = json.loads((ROOT / 'docs/validation/import-integrity.json').read_text(encoding='utf-8'))
+    actual_hashes = {source['path']: sha256(ROOT / source['path']) for source in catalog['source_files']}
+    if evidence.get('validated_files') != actual_hashes:
+        errors.append('Import integrity evidence does not match the saved libraries; rerun the integrity review')
+    for section in ['components', 'footprints']:
+        names = [item['name'].casefold() for item in catalog[section]]
+        if len(names) != len(set(names)):
+            errors.append(f"Duplicate names in catalog {section}")
 
 
 def validate_markdown_links(errors: list[str]) -> None:
@@ -152,6 +176,8 @@ def main() -> int:
             errors.append(f"Missing required file: {relative}")
 
     tracked = tracked_files()
+    for relative in sorted(REQUIRED_FILES - set(tracked)):
+        errors.append(f"Required file is not staged or tracked: {relative}")
     for relative in tracked:
         if any(pattern.search(relative) for pattern in FORBIDDEN_PATTERNS):
             errors.append(f"Generated or backup file is tracked: {relative}")
@@ -167,7 +193,9 @@ def main() -> int:
         return 1
 
     print("Repository validation passed.")
-    print("Verified 81 schematic symbols and 106 PCB footprints.")
+    catalog = json.loads((ROOT / 'catalog/components.json').read_text(encoding='utf-8'))
+    print(f"Verified {len(catalog['components'])} schematic symbols and "
+          f"{len(catalog['footprints'])} PCB footprints against the saved catalog.")
     return 0
 
 
